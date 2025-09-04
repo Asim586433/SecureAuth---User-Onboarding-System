@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth - User Onboarding System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .auth-container {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .auth-left {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+        
+        .app-navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .dashboard-card {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .section-title {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fas fa-lock me-2"></i>SecureAuth
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#orders">Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admin">Admin</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegister()">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-5 mt-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Secure User Authentication System</h1>
+                    <p class="lead mb-4">A scalable and secure onboarding solution built with MERN Stack and Java Spring Boot</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary btn-lg" onclick="showRegister()">Get Started</button>
+                        <button class="btn btn-outline-primary btn-lg" onclick="showDemo()">View Demo</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80" class="img-fluid rounded shadow" alt="Authentication System">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">System Features</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-user-shield fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="h5">Secure Authentication</h3>
+                        <p>JWT-based authentication with password hashing and salting for maximum security.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-bolt fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="h5">High Performance</h3>
+                        <p>Optimized for low-latency performance even with high user traffic.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-expand-arrows-alt fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="h5">Scalable Architecture</h3>
+                        <p>Built to handle large-scale user bases with cloud deployment capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Form -->
+    <section class="py-5" id="loginSection" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="auth-container">
+                        <div class="row g-0">
+                            <div class="col-md-5 auth-left">
+                                <h2 class="mb-4">Welcome Back!</h2>
+                                <p>Sign in to access your account and manage your products and orders.</p>
+                                <ul class="feature-list mt-5">
+                                    <li>Secure JWT authentication</li>
+                                    <li>Multi-factor authentication support</li>
+                                    <li>Password recovery system</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-7 bg-white p-5">
+                                <h2 class="mb-4">Login to Your Account</h2>
+                                <form id="loginForm">
+                                    <div class="mb-3">
+                                        <label for="loginEmail" class="form-label">Email address</label>
+                                        <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="loginPassword" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">Login</button>
+                                    </div>
+                                </form>
+                                <div class="text-center mt-3">
+                                    <a href="#" onclick="showForgotPassword()">Forgot your password?</a>
+                                </div>
+                                <hr class="my-4">
+                                <div class="text-center">
+                                    <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="py-5" id="registerSection" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-9">
+                    <div class="auth-container">
+                        <div class="row g-0">
+                            <div class="col-md-5 auth-left">
+                                <h2 class="mb-4">Create an Account</h2>
+                                <p>Join our platform to access exclusive features and manage your products.</p>
+                                <ul class="feature-list mt-5">
+                                    <li>Secure account management</li>
+                                    <li>Product catalog access</li>
+                                    <li>Order history tracking</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-7 bg-white p-5">
+                                <h2 class="mb-4">Register New Account</h2>
+                                <form id="registerForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="firstName" class="form-label">First Name</label>
+                                            <input type="text" class="form-control" id="firstName" placeholder="John" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="lastName" class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="registerEmail" class="form-label">Email address</label>
+                                        <input type="email" class="form-control" id="registerEmail" placeholder="name@example.com" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="registerPassword" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="registerPassword" placeholder="Create a strong password" required>
+                                        <div class="form-text">Must be at least 8 characters with numbers and symbols.</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Repeat your password" required>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="termsAgree" required>
+                                        <label class="form-check-label" for="termsAgree">I agree to the Terms and Conditions</label>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">Create Account</button>
+                                    </div>
+                                </form>
+                                <hr class="my-4">
+                                <div class="text-center">
+                                    <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="py-5" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">User Dashboard</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card dashboard-card p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">Total Orders</h6>
+                                <h3 class="stat-number">12</h3>
+                            </div>
+                            <i class="fas fa-shopping-cart fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card dashboard-card p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">Products</h6>
+                                <h3 class="stat-number">5</h3>
+                            </div>
+                            <i class="fas fa-box fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card dashboard-card p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">Messages</h6>
+                                <h3 class="stat-number">3</h3>
+                            </div>
+                            <i class="fas fa-envelope fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card dashboard-card p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">Profile Score</h6>
+                                <h3 class="stat-number">85%</h3>
+                            </div>
+                            <i class="fas fa-chart-line fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-8">
+                    <div class="card p-4">
+                        <h4 class="mb-4">Recent Activity</h4>
+                        <div class="list-group">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Order #12345 placed</h6>
+                                    <small class="text-muted">2 hours ago</small>
+                                </div>
+                                <span class="badge bg-success rounded-pill">Completed</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Profile updated</h6>
+                                    <small class="text-muted">1 day ago</small>
+                                </div>
+                                <span class="badge bg-primary rounded-pill">Info</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Password changed</h6>
+                                    <small class="text-muted">3 days ago</small>
+                                </div>
+                                <span class="badge bg-warning rounded-pill">Security</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <h4 class="mb-4">Quick Actions</h4>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="showProducts()">
+                                <i class="fas fa-box me-2"></i>Browse Products
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="showOrders()">
+                                <i class="fas fa-history me-2"></i>View Order History
+                            </button>
+                            <button class="btn btn-outline-primary">
+                                <i class="fas fa-user-edit me-2"></i>Edit Profile
+                            </button>
+                            <button class="btn btn-outline-primary">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-5 bg-light" id="products">
+        <div class="container">
+            <h2 class="section-title">Product Catalog</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80" class="card-img-top product-img" alt="Product A">
+                        <div class="card-body">
+                            <h5 class="card-title">Product A</h5>
+                            <p class="card-text">A great product with amazing features and excellent performance.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">$19.99</span>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80" class="card-img-top product-img" alt="Product B">
+                        <div class="card-body">
+                            <h5 class="card-title">Product B</h5>
+                            <p class="card-text">An awesome product that will transform your daily routine.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">$29.99</span>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80" class="card-img-top product-img" alt="Product C">
+                        <div class="card-body">
+                            <h5 class="card-title">Product C</h5>
+                            <p class="card-text">An amazing product with innovative design and premium quality.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">$15.99</span>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Section -->
+    <section class="py-5" id="admin">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <div class="card p-4">
+                <h4 class="mb-4">System Overview</h4>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="card dashboard-card p-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted">Total Users</h6>
+                                    <h3 class="stat-number">1,243</h3>
+                                </div>
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card dashboard-card p-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted">Failed Logins</h6>
+                                    <h3 class="stat-number">27</h3>
+                                </div>
+                                <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card dashboard-card p-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted">Active Sessions</h6>
+                                    <h3 class="stat-number">184</h3>
+                                </div>
+                                <i class="fas fa-globe fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card dashboard-card p-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted">System Health</h6>
+                                    <h3 class="stat-number">99.8%</h3>
+                                </div>
+                                <i class="fas fa-heartbeat fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <h5 class="mb-3">Recent Failed Login Attempts</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Time</th>
+                                        <th>IP Address</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>user123@example.com</td>
+                                        <td>10:23 AM</td>
+                                        <td>192.168.1.45</td>
+                                    </tr>
+                                    <tr>
+                                        <td>testuser@mail.com</td>
+                                        <td>09:47 AM</td>
+                                        <td>103.216.45.22</td>
+                                    </tr>
+                                    <tr>
+                                        <td>jane.smith@abc.com</td>
+                                        <td>09:12 AM</td>
+                                        <td>198.51.100.13</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="mb-3">User Registration Trend</h5>
+                        <div class="bg-light p-3 rounded">
+                            <p class="text-center">[User Registration Chart Placeholder]</p>
+                            <div class="d-flex justify-content-around mt-4">
+                                <div class="text-center">
+                                    <h6 class="text-muted">Today</h6>
+                                    <h4>12</h4>
+                                </div>
+                                <div class="text-center">
+                                    <h6 class="text-muted">This Week</h6>
+                                    <h4>84</h4>
+                                </div>
+                                <div class="text-center">
+                                    <h6 class="text-muted">This Month</h6>
+                                    <h4>312</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>SecureAuth</h5>
+                    <p>A scalable and secure user authentication system built with MERN Stack and Java Spring Boot.</p>
+                </div>
+                <div class="col-md-2">
+                    <h5>Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#dashboard" class="text-white">Dashboard</a></li>
+                        <li><a href="#products" class="text-white">Products</a></li>
+                        <li><a href="#admin" class="text-white">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Legal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-white">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> support@secureauth.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> New York, NY 10001</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2023 SecureAuth. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to show login form
+        function showLogin() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('registerSection').style.display = 'none';
+            window.scrollTo({ top: document.getElementById('loginSection').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Function to show registration form
+        function showRegister() {
+            document.getElementById('registerSection').style.display = 'block';
+            document.getElementById('loginSection').style.display = 'none';
+            window.scrollTo({ top: document.getElementById('registerSection').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Function to show products section
+        function showProducts() {
+            window.scrollTo({ top: document.getElementById('products').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Function to show demo alert
+        function showDemo() {
+            alert("This is a demonstration of the SecureAuth user interface. In a full implementation, this would show a live demo of the authentication flow.");
+        }
+
+        // Form submission handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented with Java Spring Boot and JWT authentication in the full application.');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration would be handled by the Node.js/Express API with MongoDB storage in the full application.');
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    </script>
+</body>
+</html>
